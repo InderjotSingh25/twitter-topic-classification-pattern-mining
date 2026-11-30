@@ -123,12 +123,6 @@ duplicates removed, 300 loaded. See [`snowflake/`](snowflake/).
 - The tweets are public text used for academic purposes and contain Twitter handles. Follow the platform's
   terms if you reuse them.
 
-## Team
-
-- [Member 1 name]
-- [Member 2 name]
-- [Member 3 name]
-- [Member 4 name]
 
 ## License
 
