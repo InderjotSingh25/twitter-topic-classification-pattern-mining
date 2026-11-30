@@ -1,13 +1,10 @@
 # Power BI dashboard
 
-Put your Power BI file here:
+| File | What it is |
+|---|---|
+| `FINAL-JURY-POWERBI-DASHBOARD.pdf` | Exported dashboard (11 pages) |
+| `theme/twitter_dashboard_theme.json` | Power BI theme (View > Themes > Browse for themes) |
+| `theme/dashboard_background_1920x1080.png` / `.svg` | Page background (Format page > Canvas background) |
 
-- `twitter_dashboard.pbix`
-
-Open it in Power BI Desktop. If the data sources show an error, go to
-**Home > Transform data > Data source settings** and point each CSV to
-the `data/processed/` folder of this repository.
-
-Also add the exported dashboard PDF (Pattern mining, Algorithms, Performance pages):
-
-- `twitter_dashboard.pdf`
+Add `twitter_dashboard.pbix` here. If its data sources show an error, go to
+**Home > Transform data > Data source settings** and point each CSV to the `data/` folder.

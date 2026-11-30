@@ -1,0 +1,5 @@
+step_order,step,rows
+1,Raw rows loaded,351
+2,Missing user_id removed,1
+3,Duplicate tweets removed,50
+4,Clean rows in FACT_TWEET,300

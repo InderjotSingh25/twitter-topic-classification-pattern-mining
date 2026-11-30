@@ -1,0 +1,5 @@
+audience_tier,tweets,avg_followers,avg_retweet_count,max_retweet_count
+Micro,161,180.0,342.8,8938
+Small,109,1765.0,901.8,38327
+Medium,22,10456.0,171.8,2877
+Large,8,467722.0,7.3,52

@@ -1,0 +1,11 @@
+topic,cluster,tweets
+flood,Cluster 0,54
+flood,Cluster 1,9
+health,Cluster 0,85
+health,Cluster 1,17
+politics,Cluster 0,30
+politics,Cluster 1,1
+sports,Cluster 0,94
+sports,Cluster 1,15
+terrorism,Cluster 0,38
+terrorism,Cluster 1,8

@@ -1,0 +1,10 @@
+attribute,role,reason
+userId,Dropped,"Identifier, no meaning for clustering"
+id,Dropped,"Identifier, no meaning for clustering"
+twitt,Used only to make tweet_length,Raw text is not numeric; its length is used instead
+topic,Kept for interpretation only,"Not used to form clusters, so clusters are not biased by the label"
+followersCount,Used,Size of the account's audience
+friendsCount,Used,How many accounts the user follows
+retwit,Used,Whether the tweet is a retweet (0/1)
+retwitCount,Used,How much the tweet was shared
+tweet_length,Used (created),Characters in the tweet text

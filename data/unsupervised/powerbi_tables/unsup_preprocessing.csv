@@ -1,0 +1,6 @@
+feature,step_applied,skew_before,skew_after_log
+followersCount,log1p + RobustScaler,15.116,0.45
+friendsCount,log1p + RobustScaler,10.675,-0.72
+retwitCount,log1p + RobustScaler,6.868,0.745
+retwit,RobustScaler (binary 0/1),-0.527,-0.527
+tweet_length,RobustScaler,1.031,1.031

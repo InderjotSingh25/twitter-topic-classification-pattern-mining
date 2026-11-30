@@ -1,0 +1,5 @@
+no,fact_table,foreign_key,dimension_table,dimension_key,cardinality,meaning
+1,FACT_TWEET,topic_key,DIM_TOPIC,topic_key,Many-to-One,Each tweet has one topic; a topic has many tweets
+2,FACT_TWEET,audience_tier_key,DIM_AUDIENCE_TIER,audience_tier_key,Many-to-One,Each tweet belongs to one follower-size tier
+3,FACT_TWEET,tweet_type_key,DIM_TWEET_TYPE,tweet_type_key,Many-to-One,Each tweet is either an original or a retweet
+4,FACT_TWEET,length_band_key,DIM_LENGTH_BAND,length_band_key,Many-to-One,Each tweet falls in one length band

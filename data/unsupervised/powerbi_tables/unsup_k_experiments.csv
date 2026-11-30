@@ -1,0 +1,17 @@
+config_id,algorithm,k,clusters,noise_points,silhouette,davies_bouldin,calinski_harabasz,parameters,best_k_for_algorithm
+K-Means K=2,K-Means,2,2,0,0.6523,0.4975,519.5473,"K = 2, n_init = 10, random_state = 42",1
+K-Means K=3,K-Means,3,3,0,0.5257,0.7177,577.9241,"K = 3, n_init = 10, random_state = 42",0
+K-Means K=4,K-Means,4,4,0,0.3487,0.9223,490.1134,"K = 4, n_init = 10, random_state = 42",0
+K-Means K=5,K-Means,5,5,0,0.3157,1.0083,419.7766,"K = 5, n_init = 10, random_state = 42",0
+K-Medoids K=2,K-Medoids,2,2,0,0.6548,0.4757,516.132,"K = 2, method = PAM, init = k-medoids++, metric = euclidean, random_state = 42",1
+K-Medoids K=3,K-Medoids,3,3,0,0.528,0.7133,576.9798,"K = 3, method = PAM, init = k-medoids++, metric = euclidean, random_state = 42",0
+K-Medoids K=4,K-Medoids,4,4,0,0.3372,0.929,484.5861,"K = 4, method = PAM, init = k-medoids++, metric = euclidean, random_state = 42",0
+K-Medoids K=5,K-Medoids,5,5,0,0.2863,1.1362,394.684,"K = 5, method = PAM, init = k-medoids++, metric = euclidean, random_state = 42",0
+Hierarchical K=2,Hierarchical,2,2,0,0.6535,0.464,499.664,"K = 2, linkage = Ward, metric = euclidean",1
+Hierarchical K=3,Hierarchical,3,3,0,0.5315,0.6864,550.2904,"K = 3, linkage = Ward, metric = euclidean",0
+Hierarchical K=4,Hierarchical,4,4,0,0.3226,1.0941,449.6145,"K = 4, linkage = Ward, metric = euclidean",0
+Hierarchical K=5,Hierarchical,5,5,0,0.3076,1.0434,379.7521,"K = 5, linkage = Ward, metric = euclidean",0
+DBSCAN K=2,DBSCAN,2,3,40,0.5574,0.4306,343.679,"eps = 1.1, min_samples = 5, metric = euclidean (DBSCAN does not use K)",1
+DBSCAN K=3,DBSCAN,3,3,40,0.5574,0.4306,343.679,"eps = 1.1, min_samples = 5, metric = euclidean (DBSCAN does not use K)",1
+DBSCAN K=4,DBSCAN,4,3,40,0.5574,0.4306,343.679,"eps = 1.1, min_samples = 5, metric = euclidean (DBSCAN does not use K)",1
+DBSCAN K=5,DBSCAN,5,3,40,0.5574,0.4306,343.679,"eps = 1.1, min_samples = 5, metric = euclidean (DBSCAN does not use K)",1

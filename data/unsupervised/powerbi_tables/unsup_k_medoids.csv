@@ -1,0 +1,15 @@
+config_id,algorithm,k,cluster,row_id,topic,followersCount,friendsCount,retwit,retwitCount,tweet_length
+K-Medoids K=2,K-Medoids,2,Cluster 1,56,sports,317,463,0,0,255
+K-Medoids K=2,K-Medoids,2,Cluster 0,60,sports,506,537,1,39,142
+K-Medoids K=3,K-Medoids,3,Cluster 1,56,sports,317,463,0,0,255
+K-Medoids K=3,K-Medoids,3,Cluster 2,60,sports,506,537,1,39,142
+K-Medoids K=3,K-Medoids,3,Cluster 0,142,flood,158,239,0,0,84
+K-Medoids K=4,K-Medoids,4,Cluster 1,56,sports,317,463,0,0,255
+K-Medoids K=4,K-Medoids,4,Cluster 3,142,flood,158,239,0,0,84
+K-Medoids K=4,K-Medoids,4,Cluster 2,185,politics,1145,1063,1,36,142
+K-Medoids K=4,K-Medoids,4,Cluster 0,338,terrorism,101,189,1,140,142
+K-Medoids K=5,K-Medoids,5,Cluster 1,56,sports,317,463,0,0,255
+K-Medoids K=5,K-Medoids,5,Cluster 3,142,flood,158,239,0,0,84
+K-Medoids K=5,K-Medoids,5,Cluster 2,193,politics,513,589,1,42,142
+K-Medoids K=5,K-Medoids,5,Cluster 0,194,politics,4637,3615,1,45,143
+K-Medoids K=5,K-Medoids,5,Cluster 4,328,terrorism,76,145,1,140,142

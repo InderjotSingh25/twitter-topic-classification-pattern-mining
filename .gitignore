@@ -16,3 +16,9 @@ Thumbs.db
 # Power BI temp files
 .pbi/
 *.pbix.bak
+
+# Notebook / export outputs
+results/
+powerbi_unsup/
+powerbi_unsup.zip
+all_cluster_profiles.csv

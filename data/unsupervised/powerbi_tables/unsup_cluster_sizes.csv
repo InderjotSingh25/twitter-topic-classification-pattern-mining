@@ -1,0 +1,11 @@
+algorithm,cluster,tweets
+K-Means,Cluster 0,52
+K-Means,Cluster 1,299
+K-Medoids,Cluster 0,301
+K-Medoids,Cluster 1,50
+Hierarchical,Cluster 0,303
+Hierarchical,Cluster 1,48
+DBSCAN,Noise,40
+DBSCAN,Cluster 0,262
+DBSCAN,Cluster 1,42
+DBSCAN,Cluster 2,7

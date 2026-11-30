@@ -1,9 +1,11 @@
 # Notebooks
 
-Put your Jupyter notebook(s) here, for example:
+- `unsupervised_clustering.ipynb`: unsupervised pipeline (pre-processing, K-Means, K-Medoids,
+  Hierarchical, DBSCAN, K = 2 to 5 experiment, K-Medoids cluster profiles) and the final export cell
+  for Power BI.
 
-- `twitter_topic_classification_and_pattern_mining.ipynb`
+The supervised notebook (classification and Apriori / FP-Growth) is not included yet. Add it here as
+`supervised_classification_and_pattern_mining.ipynb`.
 
-The notebook should contain the full pipeline: cleaning, pre-processing, the 80/20 split
-(`random_state=42`), the four classifiers, cross-validation, Apriori / FP-Growth and
-export of the CSV tables in `data/processed/`.
+On Google Colab, upload `twitter_dataset.csv` to `/content/`. Locally, the notebook reads
+`../data/raw/twitter_dataset.csv`.

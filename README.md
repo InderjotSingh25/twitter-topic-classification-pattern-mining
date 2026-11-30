@@ -1,63 +1,86 @@
-# Twitter Topic Classification & Pattern Mining
+# Twitter Topic Classification, Pattern Mining & Clustering
 
-Classify tweets into five topics and mine word patterns, with all results shown in a
-five-page Power BI dashboard.
+An end-to-end data warehousing, data mining and machine learning project on 351 tweets about
+five topics (sports, health, flood, terrorism, politics), presented in an 11-page Power BI dashboard.
 
-- **Classification:** Naive Bayes, Logistic Regression, SVM and a Hybrid TF-IDF + SVM
-- **Pattern mining:** Apriori and FP-Growth with association rules (support, confidence, lift)
-- **Dashboard:** Power BI, with a model slicer and a minimum-support slicer
-
-## Key results
-
-| Item | Value |
+| Part | What it covers |
 |---|---|
-| Original / cleaned tweets | 351 / 300 |
-| Topics | sports, health, flood, terrorism, politics |
-| Train / test split | 240 / 60 (80/20, stratified, `random_state=42`) |
-| Best model | **Hybrid TF-IDF + SVM** |
-| Best test accuracy | **86.67%** |
-| Best cross-validated accuracy (5-fold x 5 repeats) | 84.13% (+/- 3.30) |
-| Frequent itemsets at 3% support | 21 (Apriori = FP-Growth) |
-| Strongest rule at 3% support | mental -> health (confidence 90.91%, lift 4.67) |
-
-### Model comparison
-
-| Model | Test accuracy | Precision | Recall | F1 | CV accuracy |
-|---|---|---|---|---|---|
-| Naive Bayes | 68.33 | 69.41 | 68.33 | 60.92 | 66.67 +/- 2.98 |
-| Logistic Regression | 80.00 | 74.95 | 80.00 | 75.34 | 75.80 +/- 2.59 |
-| SVM | 85.00 | 85.69 | 85.00 | 84.67 | 81.33 +/- 3.40 |
-| **Hybrid TF-IDF + SVM** | **86.67** | **87.27** | **86.67** | **86.06** | **84.13 +/- 3.30** |
-
-The hybrid beat the plain SVM in 19 of 25 cross-validation runs (4 lost, 2 tied),
-Wilcoxon p = 0.0003.
-
-## System architecture
-
-![System architecture](docs/architecture_diagram.png)
-
-## The Hybrid TF-IDF + Linear SVM model
-
-![Hybrid model](docs/hybrid_flow_diagram.png)
-
-Word TF-IDF (1-2 grams) captures meaning. Character TF-IDF (3-5 grams) catches spelling
-variants and hashtags. The two feature sets are joined and fed to a linear SVM.
+| **Data warehouse** | Star schema (1 fact + 4 dimensions) and a full Snowflake deployment with SQL |
+| **Supervised learning** | Tweet topic classification: Naive Bayes, Logistic Regression, SVM and a Hybrid TF-IDF + SVM |
+| **Pattern mining** | Apriori and FP-Growth with association rules (support, confidence, lift) |
+| **Unsupervised learning** | K-Means, K-Medoids, Hierarchical and DBSCAN clustering, K = 2 to 5 |
+| **Dashboard** | Power BI with model, support and K slicers |
 
 ## Dashboard
 
-| Page | What it shows |
-|---|---|
-| Overview | Dataset size, class distribution, input tweet to output topic table |
-| Architecture | Rows at each pipeline stage, train/test split by topic |
-| Architecture Diagram | The system architecture |
-| Pattern mining | Minimum-support slicer, itemsets, association rules, Apriori vs FP-Growth runtime |
-| Algorithms | Model comparison, cross-validation with error bars, hybrid innovation |
-| Performance | Model slicer, accuracy/precision/recall/F1, confusion matrix, per-class metrics |
+Pages in presentation order, mapped to the jury evaluation items:
+
+| # | Page | Jury item |
+|---|---|---|
+| 1 | Data Warehouse Design | A. Star schema, fact and dimension tables |
+| 2 | Snowflake Deployment | B. Snowflake database, loading, SQL queries |
+| 3 | Overview | C. Supervised dataset |
+| 4 | Classification Pipeline | F. Pre-processing and training steps |
+| 5 | Pattern mining | D. Apriori and FP-Growth |
+| 6 | Algorithms | E. Model comparison and validation |
+| 7 | Performance | F, J. Predictions and metrics |
+| 8 | Unsupervised Dataset | G. Unsupervised dataset |
+| 9 | Clustering Comparison | H. Four-algorithm comparison |
+| 10 | Best algorithm | H. Parameters and best algorithm |
+| 11 | K-Medoids | I. K-Medoids implementation |
+
+The tab order in Power BI follows this table. The exported PDF in [`dashboard/`](dashboard/) and the screenshots below come from an earlier tab order and will be replaced after the final export.
+
+Screenshots:
 
 ![Overview](docs/screenshots/01_overview.png)
-![Pattern mining](docs/screenshots/03_pattern_mining.png)
-![Algorithms](docs/screenshots/04_algorithms.png)
-![Performance](docs/screenshots/05_performance.png)
+![Algorithms](docs/screenshots/02_algorithms.png)
+![Clustering comparison](docs/screenshots/07_clustering_comparison.png)
+![K-Medoids](docs/screenshots/08_kmedoids.png)
+![Data warehouse](docs/screenshots/09_data_warehouse.png)
+
+## Key results
+
+### Classification (60 test tweets, plus 5-fold x 5 repeat cross-validation)
+
+| Model | Test accuracy | F1 (weighted) | CV accuracy |
+|---|---|---|---|
+| Naive Bayes | 68.33 | 60.92 | 66.67 +/- 2.98 |
+| Logistic Regression | 80.00 | 75.34 | 75.80 +/- 2.59 |
+| SVM | 85.00 | 84.67 | 81.33 +/- 3.40 |
+| **Hybrid TF-IDF + SVM** | **86.67** | **86.06** | **84.13 +/- 3.30** |
+
+The hybrid (word TF-IDF 1-2 grams + character TF-IDF 3-5 grams) beat the plain SVM in 19 of 25
+cross-validation runs (4 lost, 2 tied), Wilcoxon p = 0.0003.
+
+### Pattern mining (3% minimum support)
+21 frequent itemsets (identical for Apriori and FP-Growth) and 2 rules. Strongest rule:
+**mental -> health** (support 3.36%, confidence 90.91%, lift 4.67).
+
+### Clustering (5 scaled features, K = 2)
+
+| Algorithm | Clusters | Silhouette | Davies-Bouldin | Calinski-Harabasz |
+|---|---|---|---|---|
+| K-Means | 2 | 0.6523 | 0.4975 | 519.5 |
+| **K-Medoids** | 2 | **0.6548** | 0.4757 | 516.1 |
+| Hierarchical (Ward) | 2 | 0.6535 | 0.4640 | 499.7 |
+| DBSCAN (eps 1.1) | 3 + 40 noise | 0.5574* | 0.4306* | 343.7* |
+
+\*DBSCAN scores exclude its noise points, so they are not directly comparable.
+
+- **K-Medoids** is the selected algorithm: highest silhouette, and real tweets as cluster centres
+  make it robust to extreme accounts (one account has 1.97 million followers).
+- K = 2 has the best silhouette and Davies-Bouldin for all three K-based algorithms; Calinski-Harabasz
+  peaks at K = 3. At K = 3, K-Medoids splits the retweet-heavy group into high- and low-engagement tweets.
+- Clusters describe **how** people tweet (retweets, audience, length), not **what** they tweet about:
+  83 to 97% of every topic falls in the same cluster.
+
+### Data warehouse and Snowflake
+Star schema `TWITTER_DW.DW`: `FACT_TWEET` (300 rows) with `DIM_TOPIC`, `DIM_AUDIENCE_TIER`,
+`DIM_TWEET_TYPE`, `DIM_LENGTH_BAND`. Cleaning in SQL: 351 raw rows, 1 missing user_id, 50
+duplicates removed, 300 loaded. See [`snowflake/`](snowflake/).
+
+![Star schema](snowflake/images/star_schema.png)
 
 ## Repository structure
 
@@ -66,45 +89,46 @@ variants and hashtags. The two feature sets are joined and fed to a linear SVM.
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── .gitignore
 ├── data/
-│   ├── README.md              data dictionary
-│   └── processed/             CSV tables used by the dashboard
-├── notebooks/                 Jupyter notebook with the full pipeline
-├── dashboard/                 Power BI file (.pbix) and exported PDF
-└── docs/
-    ├── architecture_diagram.png
-    ├── hybrid_flow_diagram.png
-    ├── POWER_BI_BUILD_GUIDE.md
-    ├── design/                dashboard design mockup
-    ├── screenshots/           final dashboard screenshots
-    └── report/                project report
+│   ├── README.md                data dictionary
+│   ├── raw/                     original tweet dataset (351 rows)
+│   ├── processed/               supervised and pattern-mining tables used by the dashboard
+│   └── unsupervised/            prepared clustering data and all clustering tables
+├── notebooks/                   unsupervised (clustering) notebook
+├── src/export_for_powerbi.py    exports the clustering tables for Power BI
+├── snowflake/                   SQL scripts, load data, diagrams, expected results
+├── dashboard/                   exported PDF, theme JSON and background image
+└── docs/                        architecture diagrams, screenshots, build guide, design mockup
 ```
 
 ## How to run
 
-1. Clone the repository and install the requirements:
+1. **Python environment** (the pinned versions matter for K-Medoids):
    ```bash
-   git clone https://github.com/<your-username>/twitter-topic-classification-pattern-mining.git
-   cd twitter-topic-classification-pattern-mining
    pip install -r requirements.txt
    ```
-2. Open the notebook in `notebooks/` and run all cells to regenerate the CSV tables.
-3. Open `dashboard/twitter_dashboard.pbix` in Power BI Desktop. If the data sources show an
-   error, point them to `data/processed/` (Home > Transform data > Data source settings).
-4. Use the **Minimum support** slicer on the Pattern mining page and the **model** slicer on
-   the Performance page to explore the results.
+2. **Clustering notebook:** open `notebooks/unsupervised_clustering.ipynb` in Jupyter or Google Colab and
+   run all cells. It reads `data/raw/twitter_dataset.csv` (or `/content/` on Colab). The last cell
+   writes the Power BI tables to `powerbi_unsup/`.
+3. **Snowflake:** follow [`snowflake/README.md`](snowflake/README.md) (6 SQL scripts, about 15 minutes).
+4. **Dashboard:** open the Power BI file in Power BI Desktop (add `dashboard/twitter_dashboard.pbix`)
+   and point the data sources to `data/`. Use the **model**, **minimum support** and **K** slicers.
 
-## Limitations
+## Notes and limitations
 
-- Small dataset (300 tweets) and imbalanced classes; politics has only 30 tweets and is the weakest class.
-- The test set has only 60 tweets, so single-split results are noisy. Cross-validation is the stronger evidence.
-- Apriori and FP-Growth return identical results and run in milliseconds at this size, so their runtimes cannot be compared meaningfully.
+- Small dataset (300 cleaned tweets) with imbalanced classes; politics has only 30 tweets and is the weakest class.
+- The test set has 60 tweets, so cross-validation is the stronger evidence for the model ranking.
+- Apriori and FP-Growth return identical results and finish in milliseconds at this size.
+- The `userId` column is partly damaged in the source file (for example values like `9.99E+17`), so it is not used as a key.
+- The tweets are public text used for academic purposes and contain Twitter handles. Follow the platform's
+  terms if you reuse them.
 
 ## Team
 
-- [Inderjot Singh Matharoo]
-- [Vaibhav Mali]
+- [Member 1 name]
+- [Member 2 name]
+- [Member 3 name]
+- [Member 4 name]
 
 ## License
 

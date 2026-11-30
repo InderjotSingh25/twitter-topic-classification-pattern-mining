@@ -1,0 +1,7 @@
+table_name,schema,table_type,description,primary_key,row_count,snowflake_object
+FACT_TWEET,DW,Fact,One row per cleaned tweet (grain),tweet_key,300,TWITTER_DW.DW.FACT_TWEET
+DIM_TOPIC,DW,Dimension,"The 5 topics: sports, health, flood, terrorism, politics",topic_key,5,TWITTER_DW.DW.DIM_TOPIC
+DIM_AUDIENCE_TIER,DW,Dimension,"Follower-size groups: Micro, Small, Medium, Large",audience_tier_key,4,TWITTER_DW.DW.DIM_AUDIENCE_TIER
+DIM_TWEET_TYPE,DW,Dimension,Original tweet or retweet,tweet_type_key,2,TWITTER_DW.DW.DIM_TWEET_TYPE
+DIM_LENGTH_BAND,DW,Dimension,"Tweet length groups: Short, Medium, Long, Very long",length_band_key,4,TWITTER_DW.DW.DIM_LENGTH_BAND
+STG_TWEETS_RAW,STAGING,Staging,Raw copy of the CSV before cleaning,-,351,TWITTER_DW.STAGING.STG_TWEETS_RAW
